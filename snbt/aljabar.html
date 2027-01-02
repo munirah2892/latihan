@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aljabar, SNBT 2027</title>
+<meta name="claude:search" content="Belajar Aljabar untuk SNBT 2027: empat materi interaktif, contoh bertahap, latihan tiga level, dan paket tes berwaktu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// ISI TOPIK. Untuk topik lain: salin berkas ini, ganti judul halaman dan isi di bawah. Tampilan, login, dan pencatatan ada di mesin.js.
+// Paket tes tidak ditulis di sini, tetapi dipasang lewat admin dari berkas paket-<topik>.txt.
+// Soal: [jenis, soal, pilihan, kunci, pembahasan]. Jenis: PG (kunci huruf), BS (kunci seperti "B,S,B"), IS (isian, kunci bilangan).
+{
+const R=String.raw;
+const al=(...b)=>'$$\\begin{aligned}'+b.join('\\\\[3pt]')+'\\end{aligned}$$';
+const geser=(id,l,a,b,v,s=1)=>`<label class="gs"><span>${l} = <output id="${id}o">${v}</output></span><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`;
+const svg=(id,w,h,l)=>`<svg id="${id}" class="pt" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"></svg>`;
+const q=s=>document.getElementById(s), nil=s=>{const v=+q(s).value;q(s+'o').textContent=String(v).replace('-','−');return v};
+const U='#b9a3ff',L='#c9f24b',H='#111',G='#d9d2ee';
+const tx=(x,y,s,z=16,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${H}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${String(s).replace('-','−')}</text>`;
+const grs=(a,b,c,d,w=3,c2=H,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const ttk=(x,y,c=L,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${H}" stroke-width="2.5"/>`;
+const sd=n=>n<0?'-'+(-n):'+'+n; // suku bertanda
+const bidang=(X,Y,x0,x1,y0,y1)=>{let s='';for(let i=x0;i<=x1;i++)s+=grs(X(i),Y(y0),X(i),Y(y1),1.2,G);for(let j=y0;j<=y1;j++)s+=grs(X(x0),Y(j),X(x1),Y(j),1.2,G);return s+grs(X(x0),Y(0),X(x1),Y(0),2.5)+grs(X(0),Y(y0),X(0),Y(y1),2.5)};
+const grsbil=(y=70)=>{let s=grs(14,y,386,y);for(let i=-9;i<=9;i++)s+=grs(200+i*19,y-6,200+i*19,y+6,2)+(i%3==0?tx(200+i*19,y+28,i,14):'');return s};
+
+window.BAB={id:'aljabar',nama:'Aljabar',kode:'SNBT-T2',
+info:'Soal aljabar SNBT biasanya pendek dan muncul di Pengetahuan Kuantitatif: 20 soal dalam sekitar 20 menit. Waktumu kira-kira satu menit per soal, jadi yang dicari bukan hanya jawaban benar, tetapi jalan yang singkat. Aljabar juga dipakai saat membuat model di Penalaran Matematika.',
+materi:[
+/* ---------- MATERI 1 ---------- */
+{judul:'Bentuk aljabar dan identitas',intro:'Banyak soal SNBT menanyakan x² + y² tanpa memberi tahu x dan y. Dengan identitas, kamu tidak perlu mencari keduanya.',tujuan:['memakai identitas kuadrat','menghitung nilai bentuk aljabar tanpa mencari x dan y','menyederhanakan hitungan angka besar'],
+slide:[
+{t:'Coba',j:'Persegi yang dipotong empat',i:`<p>Geser $a$ dan $b$. Luas persegi besar $(a+b)^2$ selalu tersusun dari empat bagian.</p>${svg('s1',300,300,'Persegi bersisi a ditambah b yang dipotong menjadi empat')}<div class="duag">${geser('ga','a',1,6,4)}${geser('gb','b',1,6,2)}</div><div class="simp" id="n1" aria-live="polite"></div>`,
+p(r){const g=()=>{const a=nil('ga'),b=nil('gb'),k=250/(a+b),A=a*k,B=b*k,o=(x,y,w,h,c,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${H}" stroke-width="3"/>`+tx(x+w/2,y+h/2+6,t,Math.min(18,8+Math.min(w,h)/5)).replace('stroke="#fff"','stroke="none"');
+q('s1').innerHTML=o(38,38,A,A,U,'a² = '+a*a)+o(38+A,38,B,A,'#fff','ab = '+a*b)+o(38,38+A,A,B,'#fff','ab = '+a*b)+o(38+A,38+A,B,B,L,'b² = '+b*b)+tx(38+A/2,26,'a')+tx(38+A+B/2,26,'b')+tx(22,44+A/2,'a')+tx(22,44+A+B/2,'b');
+q('n1').innerHTML=r(al(`(${a}+${b})^2&=${a*a}+2(${a*b})+${b*b}`,`&=${(a+b)**2}`))};q('ga').oninput=q('gb').oninput=g;g()}},
+{t:'Penjelasan',j:'Tiga identitas yang wajib hafal',i:`<p>Ketiganya bisa dibaca dari kiri ke kanan maupun sebaliknya.</p>${al(R`(a+b)^2&=a^2+2ab+b^2`,R`(a-b)^2&=a^2-2ab+b^2`,R`a^2-b^2&=(a+b)(a-b)`)}<p>Dengan memindahkan suku $2ab$, diperoleh bentuk yang paling sering dipakai di SNBT:</p><div class="simp">${al(R`a^2+b^2&=(a+b)^2-2ab`,R`a^2+b^2&=(a-b)^2+2ab`,R`(a-b)^2&=(a+b)^2-4ab`)}</div>`},
+{t:'Coba',j:'Cukup jumlah dan hasil kali',i:`<p>Misalkan kamu hanya tahu $x+y$ dan $xy$. Geser keduanya, lalu lihat apa saja yang langsung bisa dihitung.</p><div class="duag">${geser('gj','x + y',2,12,7)}${geser('gk','xy',-10,20,10)}</div><div class="simp" id="n2" aria-live="polite"></div><p id="n3"></p>`,
+p(r){const g=()=>{const s=nil('gj'),p=nil('gk'),d=s*s-4*p;q('n2').innerHTML=r(al(`x^2+y^2&=${s}^2-2(${p})=${s*s-2*p}`,`(x-y)^2&=${s}^2-4(${p})=${d}`,p?`\\frac1x+\\frac1y&=\\frac{${s}}{${p}}`:`\\frac1x+\\frac1y&\\ \\text{tidak terdefinisi}`));
+q('n3').innerHTML=d<0?'<b>Perhatikan:</b> kuadrat tidak mungkin negatif, jadi tidak ada bilangan real x dan y dengan nilai ini.':'x dan y tidak pernah kita cari, tetapi semua nilai di atas sudah pasti.'};q('gj').oninput=q('gk').oninput=g;g()}},
+{t:'Contoh',j:'Contoh 1',i:R`<p>Jika $x+y=7$ dan $xy=10$, berapa nilai $x^2+y^2$?</p>`,l:[R`Yang diketahui jumlah dan hasil kali, yang ditanya jumlah kuadrat. Pakai identitas pertama.`+al(R`x^2+y^2&=(x+y)^2-2xy`),'Masukkan nilainya.'+al(R`x^2+y^2&=7^2-2(10)`,R`&=49-20`,R`&=29`)]},
+{t:'Contoh',j:'Contoh 2',i:R`<p>Jika $x+\dfrac1x=4$, berapa nilai $x^2+\dfrac1{x^2}$?</p>`,l:[R`Hasil kali $x$ dan $\frac1x$ selalu 1. Jadi ini soal jumlah dan hasil kali juga.`,'Kuadratkan kedua ruas.'+al(R`\left(x+\frac1x\right)^2&=4^2`,R`x^2+2+\frac1{x^2}&=16`),'Pindahkan angka 2.'+al(R`x^2+\frac1{x^2}&=14`)]},
+{t:'Cek',j:'Cek pemahaman 1',c:[R`Nilai $51^2-49^2$ adalah …`,['4','100','200','400'],2,al(R`51^2-49^2&=(51+49)(51-49)`,R`&=100\cdot2`,R`&=200`)]},
+{t:'Cek',j:'Cek pemahaman 2',c:[R`Diketahui $a+b=5$ dan $ab=6$. Nilai $a^2+b^2$ adalah …`,['13','19','25','37'],0,al(R`a^2+b^2&=5^2-2(6)`,R`&=13`)]}],
+latihan:[
+[1,'PG',R`Bentuk sederhana dari $(x+3)^2-(x-3)^2$ adalah …`,['$0$','$18$','$6x$','$12x$','$2x^2+18$'],'D',R`Gunakan selisih dua kuadrat.`+al(R`&(x+3+x-3)(x+3-x+3)`,R`&=2x\cdot6`,R`&=12x`)],
+[1,'PG',R`Jika $x^2-y^2=48$ dan $x+y=12$, maka $x-y=$ …`,['3','4','6','8','36'],'B',al(R`(x+y)(x-y)&=48`,R`12(x-y)&=48`,R`x-y&=4`)],
+[2,'PG',R`Jika $x+y=9$ dan $xy=14$, maka $x^2+y^2=$ …`,['53','67','81','95','109'],'A',al(R`x^2+y^2&=9^2-2(14)`,R`&=81-28`,R`&=53`)],
+[2,'IS',R`Jika $x-\dfrac1x=3$, maka $x^2+\dfrac1{x^2}=$ …`,0,'11',al(R`\left(x-\frac1x\right)^2&=9`,R`x^2-2+\frac1{x^2}&=9`,R`x^2+\frac1{x^2}&=11`)],
+[3,'BS',R`Diketahui $a+b=5$ dan $ab=6$. Tentukan benar atau salah setiap pernyataan.`,['$a^2+b^2=13$','$(a-b)^2=1$','$a^3+b^3=65$'],'B,B,S',al(R`a^2+b^2&=25-12=13`,R`(a-b)^2&=25-24=1`,R`a^3+b^3&=(a+b)^3-3ab(a+b)`,R`&=125-90`,R`&=35`)],
+[3,'PG',R`Diketahui $x>y>0$, $x^2+y^2=34$, dan $xy=15$. Nilai $x^2-y^2$ adalah …`,['4','8','16','19','64'],'C',al(R`(x+y)^2&=34+30=64`,R`(x-y)^2&=34-30=4`,R`x^2-y^2&=8\cdot2`,R`&=16`)]]},
+/* ---------- MATERI 2 ---------- */
+{judul:'Sistem persamaan linear',intro:'Soal SNBT jarang meminta x dan y satu per satu. Sering kali jawabannya muncul hanya dengan menjumlahkan dua persamaan.',tujuan:['menyelesaikan sistem dua persamaan','menemukan x + y atau x − y secara langsung','membuat model dari soal cerita'],
+slide:[
+{t:'Coba',j:'Titik temu dua garis',i:`<p>Geser kedua angka. Penyelesaian sistem adalah titik yang dilalui kedua garis sekaligus.</p>${svg('s1',360,300,'Dua garis yang berpotongan di satu titik')}<div class="duag">${geser('gc','x + y',0,8,6)}${geser('gd','x − y',-4,6,2)}</div><div class="simp" id="n1" aria-live="polite"></div>`,
+p(r){const X=x=>90+x*32,Y=y=>215-y*32;const g=()=>{const c=nil('gc'),d=nil('gd'),x=(c+d)/2,y=(c-d)/2,f=n=>String(n).replace('.','{,}');
+q('s1').innerHTML=`<defs><clipPath id="kp"><rect x="${X(-2)}" y="${Y(6)}" width="${32*10}" height="${32*8}"/></clipPath></defs>`+bidang(X,Y,-2,8,-2,6)+`<g clip-path="url(#kp)">`+grs(X(-4),Y(c+4),X(12),Y(c-12),5,U)+grs(X(-4),Y(-4-d),X(14),Y(14-d),5,'#7fa800')+ttk(X(x),Y(y),L,9)+'</g>'+tx(X(8)-6,Y(0)-8,'x',16)+tx(X(0)-14,Y(6)+14,'y',16);
+q('n1').innerHTML=r(al(`2x&=${c}${sd(d)}=${c+d}`,`x&=${f(x)}`,`y&=${f(y)}`))};q('gc').oninput=q('gd').oninput=g;g()}},
+{t:'Coba',j:'Jumlahkan atau kurangkan?',i:R`<p>Diketahui sistem berikut, dan yang ditanya $x+y$. Operasi mana yang langsung memberi jawabannya?</p>`+al(R`2x+3y&=19`,R`3x+2y&=21`)+`<div class="baris" style="margin:0 0 14px"><button type="button" class="btn" data-o="t">Jumlahkan</button><button type="button" class="btn" data-o="k">Kurangkan</button></div><div class="simp" id="n2" aria-live="polite">Pilih salah satu operasi.</div>`,
+p(r,el){el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-o]').forEach(z=>z.classList.toggle('l',z==b));q('n2').innerHTML=r(b.dataset.o=='t'?al(R`5x+5y&=40`,R`x+y&=8`)+'<b>Tepat.</b> Koefisiennya menjadi sama, jadi tinggal dibagi 5.':al(R`(3x+2y)-(2x+3y)&=21-19`,R`x-y&=2`)+'Operasi ini memberi <b>x − y</b>, bukan x + y. Simpan cara ini kalau yang ditanya selisihnya.')})}},
+{t:'Penjelasan',j:'Lihat koefisiennya dulu',i:`<div class="konsep"><h3>Koefisien bertukar tempat</h3><div><p>Contohnya $2x+3y$ dan $3x+2y$. Jumlahkan untuk mendapat $x+y$, kurangkan untuk mendapat $x-y$.</p></div></div><div class="konsep"><h3>Satu koefisien sama</h3><div><p>Kurangkan langsung, satu variabel hilang. Inilah eliminasi.</p></div></div><div class="konsep"><h3>Satu variabel mudah dipisah</h3><div><p>Misalnya $y=2x-1$. Masukkan ke persamaan lain. Inilah substitusi.</p></div></div>`},
+{t:'Penjelasan',j:'Ada berapa penyelesaian?',i:R`<p>Untuk sistem $ax+by=c$ dan $px+qy=r$ dengan $p$, $q$, $r$ tidak nol, bandingkan koefisiennya.</p>`+al(R`\frac ap\ne\frac bq&\ \to\ \text{satu penyelesaian}`,R`\frac ap=\frac bq\ne\frac cr&\ \to\ \text{tidak ada}`,R`\frac ap=\frac bq=\frac cr&\ \to\ \text{tak hingga banyak}`)+'<div class="simp">Dalam gambar: garisnya berpotongan, sejajar, atau berimpit.</div>'},
+{t:'Contoh',j:'Contoh 1',i:R`<p>Diketahui $5x+2y=29$ dan $2x+5y=20$. Berapa nilai $x-y$?</p>`,l:['Koefisiennya bertukar tempat dan yang ditanya selisih, jadi kurangkan.'+al(R`(5x+2y)-(2x+5y)&=29-20`,R`3x-3y&=9`),'Bagi kedua ruas dengan 3.'+al(R`x-y&=3`)]},
+{t:'Contoh',j:'Contoh 2',i:'<p>Harga 3 buku dan 2 pena Rp23.000. Harga 1 buku dan 2 pena Rp13.000. Berapa harga 2 buku dan 1 pena?</p>',l:['Misalkan harga buku $b$ dan pena $p$, dalam ribuan rupiah.'+al(R`3b+2p&=23`,R`b+2p&=13`),'Koefisien $p$ sama, jadi kurangkan.'+al(R`2b&=10`,R`b&=5`),'Cari $p$, lalu jawab pertanyaannya.'+al(R`5+2p&=13`,R`p&=4`,R`2b+p&=10+4=14`)+'Harganya Rp14.000.']},
+{t:'Cek',j:'Cek pemahaman 1',c:[R`Jika $x+2y=8$ dan $2x+y=10$, maka $x+y=$ …`,['2','6','9','18'],1,al(R`3x+3y&=18`,R`x+y&=6`)]},
+{t:'Cek',j:'Cek pemahaman 2',c:[R`Sistem $x+y=3$ dan $2x+2y=8$ mempunyai …`,['satu penyelesaian','dua penyelesaian','tidak ada penyelesaian','tak hingga penyelesaian'],2,R`<p>Persamaan kedua dibagi 2 menjadi $x+y=4$. Ini bertentangan dengan $x+y=3$, jadi garisnya sejajar.</p>`]}],
+latihan:[
+[1,'PG',R`Jika $x+y=10$ dan $x-y=4$, maka $xy=$ …`,['14','16','21','24','40'],'C',al(R`2x&=14`,R`x&=7`,R`y&=3`,R`xy&=21`)],
+[1,'PG',R`Jika $4x+y=17$ dan $x+4y=13$, maka $x+y=$ …`,['4','5','6','7','30'],'C',al(R`5x+5y&=30`,R`x+y&=6`)],
+[2,'IS',R`Jika $7x+4y=40$ dan $4x+7y=37$, maka $x-y=$ …`,0,'1',al(R`3x-3y&=3`,R`x-y&=1`)],
+[2,'PG','Harga 2 kopi dan 3 roti Rp54.000. Harga 2 kopi dan 1 roti Rp34.000. Harga 1 kopi dan 1 roti adalah …',['Rp20.000','Rp22.000','Rp24.000','Rp25.000','Rp27.000'],'B','Dalam ribuan rupiah:'+al(R`2r&=54-34`,R`r&=10`,R`2k&=34-10`,R`k&=12`,R`k+r&=22`)],
+[3,'BS',R`Diketahui sistem $2x+y=7$ dan $4x+2y=k$. Tentukan benar atau salah setiap pernyataan.`,['Jika $k=14$, penyelesaiannya tak hingga banyak.','Jika $k=10$, sistem tidak mempunyai penyelesaian.','Ada nilai $k$ yang membuat penyelesaiannya tepat satu.'],'B,B,S',R`Dua kali persamaan pertama adalah $4x+2y=14$. Jika $k=14$ kedua garis berimpit, selain itu sejajar. Keduanya tidak pernah berpotongan di tepat satu titik.`],
+[3,'PG',R`Diketahui $x+y=7$, $y+z=9$, dan $x+z=8$. Nilai $xyz$ adalah …`,['12','24','48','60','120'],'D','Jumlahkan ketiganya.'+al(R`2(x+y+z)&=24`,R`x+y+z&=12`,R`z&=12-7=5`,R`x&=12-9=3`,R`y&=12-8=4`,R`xyz&=60`)]]},
+/* ---------- MATERI 3 ---------- */
+{judul:'Persamaan kuadrat',intro:'Jumlah dan hasil kali akar bisa dibaca langsung dari koefisiennya, tanpa memfaktorkan dan tanpa rumus abc.',tujuan:['membaca jumlah dan hasil kali akar','memakai diskriminan','menyusun persamaan kuadrat baru'],
+slide:[
+{t:'Coba',j:'Dari akar ke persamaan',i:`<p>Geser kedua akar. Perhatikan hubungan akar dengan koefisien persamaannya.</p>${svg('s1',360,250,'Parabola yang memotong sumbu x di dua akar')}<div class="duag">${geser('gp','p',-4,4,-1)}${geser('gq','q',-4,4,3)}</div><div class="simp" id="n1" aria-live="polite"></div>`,
+p(r){const X=x=>180+x*32,Y=y=>110-y*12;const g=()=>{const p=nil('gp'),b=nil('gq');let d='',on=0;for(let x=-5.3;x<=5.31;x+=.1){const y=(x-p)*(x-b);if(y>8.5||y<-17){on=0;continue}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=1}let s=grs(8,Y(0),352,Y(0),2.5)+grs(X(0),8,X(0),244,2.5);for(let i=-5;i<=5;i++)if(i)s+=grs(X(i),Y(0)-4,X(i),Y(0)+4,2)+(i==p||i==b?'':tx(X(i),Y(0)+20,i,13));
+q('s1').innerHTML=s+`<path d="${d}" fill="none" stroke="${U}" stroke-width="5" stroke-linejoin="round"/>`+ttk(X(p),Y(0))+ttk(X(b),Y(0))+tx(X(p),Y(0)-14,p,16)+(p==b?'':tx(X(b),Y(0)-14,b,16));
+const S=p+b,K=p*b;q('n1').innerHTML=r(al(`p+q&=${S}`,`pq&=${K}`)+`$x^2${S?(-S<0?'-':'+')+(Math.abs(S)==1?'':Math.abs(S))+'x':''}${K?sd(K):''}=0$`)};q('gp').oninput=q('gq').oninput=g;g()}},
+{t:'Penjelasan',j:'Jumlah dan hasil kali akar',i:R`<p>Jika $p$ dan $q$ akar-akar $ax^2+bx+c=0$, maka:</p><div class="simp">`+al(R`p+q&=-\frac ba`,R`pq&=\frac ca`)+R`</div><p>Gabungkan dengan identitas dari Materi 1:</p>`+al(R`p^2+q^2&=(p+q)^2-2pq`,R`\frac1p+\frac1q&=\frac{p+q}{pq}`)},
+{t:'Coba',j:'Menaikkan parabola',i:R`<p>Geser $c$ pada $x^2-4x+c=0$. Kapan akarnya tinggal satu, dan kapan tidak ada?</p>`+svg('s2',360,250,'Parabola yang bergeser naik dan turun')+geser('gc','c',0,8,3)+'<div class="simp" id="n2" aria-live="polite"></div>',
+p(r){const X=x=>70+x*55,Y=y=>165-y*18;const g=()=>{const c=nil('gc'),D=16-4*c;let d='',on=0;for(let x=-1.2;x<=5.21;x+=.1){const y=x*x-4*x+c;if(y>8.6){on=0;continue}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=1}let s=grs(8,Y(0),352,Y(0),2.5)+grs(X(0),8,X(0),244,2.5);for(const i of[1,2,3,4,5])s+=grs(X(i),Y(0)-4,X(i),Y(0)+4,2);s+=`<path d="${d}" fill="none" stroke="${U}" stroke-width="5"/>`;if(D>=0){const a=Math.sqrt(D)/2;s+=ttk(X(2-a),Y(0))+(D?ttk(X(2+a),Y(0)):'')}for(const i of[1,2,3,4,5])s+=tx(X(i),Y(0)+21,i,13);q('s2').innerHTML=s;
+q('n2').innerHTML=r(al(`D&=(-4)^2-4(1)(${c})`,`&=${D}`))+`<b>${D>0?'D > 0: dua akar real berbeda.':D==0?'D = 0: akar kembar, parabola menyinggung sumbu x.':'D < 0: tidak ada akar real.'}</b>`};q('gc').oninput=g;g()}},
+{t:'Penjelasan',j:'Menyusun persamaan baru',i:R`<p>Jika jumlah akar $J$ dan hasil kalinya $K$, persamaannya:</p><div class="simp">$$x^2-Jx+K=0$$</div><p>Untuk akar baru seperti $p+2$ dan $q+2$, hitung jumlah dan hasil kali yang baru, lalu masukkan. Akar lamanya tidak perlu dicari.</p>`},
+{t:'Contoh',j:'Contoh 1',i:R`<p>Akar-akar $x^2-4x+1=0$ adalah $p$ dan $q$. Berapa $p^2+q^2$?</p>`,l:['Baca jumlah dan hasil kalinya.'+al(R`p+q&=4`,R`pq&=1`),'Masukkan ke identitas.'+al(R`p^2+q^2&=4^2-2(1)`,R`&=14`)]},
+{t:'Contoh',j:'Contoh 2',i:R`<p>Salah satu akar $x^2-6x+c=0$ dua kali akar yang lain. Tentukan $c$.</p>`,l:['Misalkan akarnya $p$ dan $2p$, lalu pakai jumlahnya.'+al(R`p+2p&=6`,R`p&=2`),'Akarnya 2 dan 4. Pakai hasil kalinya.'+al(R`c&=2\cdot4`,R`&=8`)]},
+{t:'Cek',j:'Cek pemahaman 1',c:[R`Hasil kali akar-akar $2x^2+3x-8=0$ adalah …`,['$-8$','$-4$',R`$-\frac32$`,'$4$'],1,al(R`pq&=\frac ca`,R`&=\frac{-8}2`,R`&=-4`)]},
+{t:'Cek',j:'Cek pemahaman 2',c:[R`Persamaan $x^2+2x+5=0$ mempunyai …`,['dua akar real berbeda','akar kembar','tidak ada akar real','satu akar nol'],2,al(R`D&=2^2-4(1)(5)`,R`&=-16`)+'<p>Karena D negatif, tidak ada akar real.</p>']}],
+latihan:[
+[1,'PG',R`Jumlah akar-akar $2x^2-10x+3=0$ adalah …`,['$-5$',R`$\frac32$`,'$3$','$5$','$10$'],'D',al(R`p+q&=-\frac{-10}2`,R`&=5`)],
+[1,'PG',R`Akar-akar $x^2-5x+6=0$ adalah $p$ dan $q$. Nilai $p^2+q^2$ adalah …`,['1','13','19','25','37'],'B',al(R`p^2+q^2&=5^2-2(6)`,R`&=13`)],
+[2,'IS',R`Persamaan $x^2-8x+m=0$ mempunyai akar kembar. Nilai $m$ adalah …`,0,'16',al(R`D&=0`,R`64-4m&=0`,R`m&=16`)],
+[2,'PG',R`Akar-akar $x^2-6x+3=0$ adalah $p$ dan $q$. Nilai $\dfrac1p+\dfrac1q$ adalah …`,[R`$\frac12$`,'$1$','$2$','$3$','$6$'],'C',al(R`\frac1p+\frac1q&=\frac{p+q}{pq}`,R`&=\frac63`,R`&=2`)],
+[3,'BS',R`Diketahui $x^2+kx+9=0$. Tentukan benar atau salah setiap pernyataan.`,['Jika $k=6$, akarnya kembar.','Jika $k=5$, ada dua akar real berbeda.','Jika $k=10$, kedua akarnya negatif.'],'B,S,B',al(R`D&=k^2-36`,R`k=6&:\ D=0`,R`k=5&:\ D=-11`,R`k=10&:\ x=-1\text{ atau }x=-9`)],
+[3,'PG',R`Akar-akar $x^2-3x+1=0$ adalah $p$ dan $q$. Persamaan kuadrat yang akar-akarnya $p+2$ dan $q+2$ adalah …`,['$x^2-5x+3=0$','$x^2-7x+7=0$','$x^2-7x+11=0$','$x^2+7x+11=0$','$x^2-3x+5=0$'],'C',al(R`J&=(p+q)+4=7`,R`K&=pq+2(p+q)+4`,R`&=1+6+4`,R`&=11`)]]},
+/* ---------- MATERI 4 ---------- */
+{judul:'Pertidaksamaan dan nilai mutlak',intro:'Satu kesalahan tanda mengubah seluruh jawaban. Di sini kamu melihat sendiri kapan tanda harus dibalik.',tujuan:['menentukan kapan tanda berbalik','membaca nilai mutlak sebagai jarak','menghitung banyak bilangan bulat yang memenuhi'],
+slide:[
+{t:'Coba',j:'Kapan tandanya berbalik?',i:`<p>Kita tahu $1<3$. Kalikan kedua bilangan dengan $k$, lalu perhatikan mana yang ada di kiri.</p>${svg('s1',400,110,'Garis bilangan dengan dua titik')}${geser('gk','k',-3,3,2)}<div class="simp" id="n1" aria-live="polite"></div>`,
+p(r){const g=()=>{const k=nil('gk'),a=200+k*19,b=200+3*k*19;q('s1').innerHTML=grsbil()+ttk(b,70,U,9)+ttk(a,70,L,9)+(k?tx(a,48,'1k')+tx(b,48,'3k'):tx(200,48,'sama'));q('n1').innerHTML=r(`$1(${k})=${k}$ dan $3(${k})=${3*k}$, jadi $${k}${k>0?'<':k<0?'>':'='}${3*k}$. `)+`<b>${k>0?'Tanda tetap.':k<0?'Tanda berbalik.':'Dikali nol, keduanya menjadi sama.'}</b>`};q('gk').oninput=g;g()}},
+{t:'Penjelasan',j:'Aturan pertidaksamaan',i:R`<ul><li>Menambah atau mengurangi kedua ruas tidak mengubah tanda.</li><li>Mengali atau membagi dengan bilangan <b>positif</b> tidak mengubah tanda.</li><li>Mengali atau membagi dengan bilangan <b>negatif</b> membalik tanda.</li><li>Jangan mengali dengan $x$ kalau tanda $x$ belum diketahui.</li></ul><p>Untuk bentuk kuadrat dengan $p<q$:</p>`+al(R`(x-p)(x-q)<0&\ \to\ p<x<q`,R`(x-p)(x-q)>0&\ \to\ x<p\text{ atau }x>q`)},
+{t:'Coba',j:'Nilai mutlak adalah jarak',i:`<p>$|x-a|$ adalah jarak $x$ ke $a$. Geser titik pusat dan jaraknya.</p><div class="baris" style="margin:0"><button type="button" class="btn l" data-m="k">Kurang dari</button><button type="button" class="btn" data-m="l">Lebih dari</button></div>${svg('s2',400,110,'Garis bilangan dengan selang penyelesaian')}<div class="duag">${geser('gm','a',-4,4,1)}${geser('gn','b',1,4,3)}</div><div class="simp" id="n2" aria-live="polite"></div>`,
+p(r,el){let m='k';const g=()=>{const a=nil('gm'),b=nil('gn'),A=200+(a-b)*19,B=200+(a+b)*19,w=c=>grs(c[0],70,c[1],70,10,U);q('s2').innerHTML=(m=='k'?w([A,B]):w([16,A])+w([B,384]))+grsbil()+ttk(A,70,'#fff',8)+ttk(B,70,'#fff',8)+ttk(200+a*19,70,L,6)+tx(200+a*19,46,'a');
+q('n2').innerHTML=r(al(m=='k'?`|x${a?sd(-a):''}|&<${b}`:`|x${a?sd(-a):''}|&>${b}`,m=='k'?`${a-b}<x&<${a+b}`:`x<${a-b}&\\text{ atau }x>${a+b}`))+(m=='k'?`Bilangan bulat yang memenuhi: ${2*b-1}.`:'Penyelesaiannya ada di dua sisi luar.')};el.querySelectorAll('[data-m]').forEach(t=>t.onclick=()=>{m=t.dataset.m;el.querySelectorAll('[data-m]').forEach(z=>z.classList.toggle('l',z==t));g()});q('gm').oninput=q('gn').oninput=g;g()}},
+{t:'Contoh',j:'Contoh 1',i:R`<p>Berapa banyak bilangan bulat yang memenuhi $-2<3-x\le5$?</p>`,l:['Kurangi ketiga ruas dengan 3.'+al(R`-5<-x&\le2`),'Kalikan dengan −1, jadi kedua tanda berbalik.'+al(R`5>x&\ge-2`),R`Jadi $-2\le x<5$. Bilangan bulatnya $-2,-1,0,1,2,3,4$, ada 7.`]},
+{t:'Contoh',j:'Contoh 2',i:R`<p>Tentukan penyelesaian $x^2-x-6<0$.</p>`,l:['Faktorkan.'+al(R`(x-3)(x+2)&<0`),'Pembuat nolnya −2 dan 3. Tandanya kurang dari, jadi ambil daerah di antaranya.'+al(R`-2<x&<3`),'Uji satu nilai, misalnya $x=0$: hasilnya −6, memang kurang dari 0.']},
+{t:'Cek',j:'Cek pemahaman 1',c:[R`Penyelesaian $-3x>12$ adalah …`,['$x>-4$','$x<-4$','$x>4$','$x<4$'],1,'<p>Kedua ruas dibagi −3, jadi tandanya berbalik: $x<-4$.</p>']},
+{t:'Cek',j:'Cek pemahaman 2',c:[R`Penyelesaian $|x-2|<5$ adalah …`,['$x<7$','$-5<x<5$','$-3<x<7$','$x<-3$ atau $x>7$'],2,al(R`-5<x-2&<5`,R`-3<x&<7`)]}],
+latihan:[
+[1,'PG',R`Penyelesaian $5-2x<11$ adalah …`,['$x<-3$','$x>-3$','$x<3$','$x>3$','$x>-8$'],'B',al(R`-2x&<6`,R`x&>-3`)],
+[1,'PG',R`Banyak bilangan bulat yang memenuhi $|x-4|\le3$ adalah …`,['3','5','6','7','8'],'D',al(R`-3\le x-4&\le3`,R`1\le x&\le7`)+'Bilangan bulatnya 1 sampai 7, ada 7.'],
+[2,'PG',R`Penyelesaian $x^2+2x-15<0$ adalah …`,['$-5<x<3$','$-3<x<5$','$x<-5$ atau $x>3$','$x<-3$ atau $x>5$','$3<x<5$'],'A',al(R`(x+5)(x-3)&<0`,R`-5<x&<3`)],
+[2,'IS',R`Bilangan bulat terbesar yang memenuhi $3(x-2)<2x+1$ adalah …`,0,'6',al(R`3x-6&<2x+1`,R`x&<7`)+'Bilangan bulat terbesarnya 6.'],
+[3,'BS',R`Diketahui $a<b<0$. Tentukan benar atau salah setiap pernyataan.`,['$a^2>b^2$',R`$\dfrac1a>\dfrac1b$`,'$ab<0$'],'B,B,S',R`Uji dengan $a=-2$ dan $b=-1$.`+al(R`a^2&=4>1=b^2`,R`\frac1a&=-\frac12>-1=\frac1b`,R`ab&=2>0`)],
+[3,'PG',R`Jika $2\le x\le5$ dan $-3\le y\le1$, nilai terkecil $xy$ adalah …`,['$-15$','$-6$','$-3$','$2$','$5$'],'A',R`Hasil kali terkecil terjadi saat $x$ terbesar bertemu $y$ paling negatif.`+al(R`xy&=5(-3)`,R`&=-15`)]]}]
+};
+}
+</script>
+<script src="mesin.js"></script>
+</body></html>
